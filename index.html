@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171714">
+  <meta name="description" content="NOMAD creates extraordinary journeys through the world's most beautiful destinations.">
+  <title>NOMAD — Travel Beyond Ordinary</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-mark">N.</div>
+    <span>PREPARING YOUR JOURNEY</span>
+    <div class="loader-line"><i></i></div>
+  </div>
+
+  <canvas id="wind-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="site-header" id="top">
+    <a href="#home" class="brand" aria-label="NOMAD home">
+      <span class="brand-symbol">N.</span>
+      <span class="brand-name">NOMAD<small>TRAVEL & EXPERIENCE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#destinations">Destinations</a>
+      <a href="#stays">Stays</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#journal">Journal</a>
+    </nav>
+
+    <a href="#planner" class="header-cta">Plan your trip <span>↗</span></a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-image" data-parallax="0.12"></div>
+      <div class="hero-shade"></div>
+
+      <div class="hero-content reveal">
+        <span class="eyebrow light">THE WORLD IS YOURS TO EXPLORE</span>
+        <h1>Find your<br><em>somewhere.</em></h1>
+        <p>Not just a destination. A feeling, a story, a world waiting to be discovered.</p>
+        <div class="hero-actions">
+          <a href="#destinations" class="button button-light">Explore destinations <span>↗</span></a>
+          <a href="#experiences" class="text-link light-link">Discover our world <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>01 — 04</span>
+        <span class="hero-caption">A DIFFERENT WAY TO SEE THE WORLD</span>
+        <a href="#intro" class="scroll-indicator">SCROLL TO EXPLORE <span>↓</span></a>
+      </div>
+
+      <div class="hero-side-note">CURATED JOURNEYS · EST. 2024</div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro section-pad" id="intro">
+      <div class="intro-label reveal">
+        <span class="eyebrow">01 / THE NOMAD WAY</span>
+        <span class="tiny-line"></span>
+      </div>
+      <div class="intro-main reveal">
+        <h2>Travel is not about<br>the places you visit.<br><em>It's how they change you.</em></h2>
+        <div class="intro-bottom">
+          <p>We believe the best journeys are never ordinary. From hidden coastlines to extraordinary stays, we bring together the places and experiences that stay with you long after you return.</p>
+          <a href="#journal" class="round-link" aria-label="Read our story">↗</a>
+        </div>
+      </div>
+      <div class="intro-image reveal">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=85" alt="A peaceful mountain lake surrounded by mountains">
+        <span>THE ART OF SLOW TRAVEL</span>
+      </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations section-pad" id="destinations">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow">02 / FIND YOUR PLACE</span>
+          <h2>Somewhere <em>beautiful.</em></h2>
+        </div>
+        <p>From faraway islands to timeless cities, find the place that feels like it was made for you.</p>
+      </div>
+
+      <div class="filter-bar reveal" id="destinationFilters">
+        <button class="filter-btn active" data-filter="all">All places</button>
+        <button class="filter-btn" data-filter="island">Islands</button>
+        <button class="filter-btn" data-filter="city">Cities</button>
+        <button class="filter-btn" data-filter="nature">Nature</button>
+        <button class="filter-btn" data-filter="coast">Coastlines</button>
+      </div>
+
+      <div class="destination-grid" id="destinationGrid">
+        <article class="destination-card tall reveal" data-category="island">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=85" alt="Maldives tropical island">
+          <div class="card-overlay"></div>
+          <div class="destination-number">01</div>
+          <div class="destination-info">
+            <span>INDIAN OCEAN · ISLAND</span>
+            <h3>Maldives</h3>
+            <p>Where the ocean meets the sky.</p>
+            <a href="#planner" class="card-arrow" data-place="Maldives" aria-label="Plan a trip to Maldives">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="coast">
+          <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85" alt="Santorini white buildings">
+          <div class="card-overlay"></div>
+          <div class="destination-number">02</div>
+          <div class="destination-info">
+            <span>GREECE · COAST</span>
+            <h3>Santorini</h3>
+            <p>Whitewashed dreams above the sea.</p>
+            <a href="#planner" class="card-arrow" data-place="Santorini" aria-label="Plan a trip to Santorini">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="nature">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85" alt="Snowy mountains under the stars">
+          <div class="card-overlay"></div>
+          <div class="destination-number">03</div>
+          <div class="destination-info">
+            <span>SWITZERLAND · NATURE</span>
+            <h3>The Alps</h3>
+            <p>A little closer to the clouds.</p>
+            <a href="#planner" class="card-arrow" data-place="The Alps" aria-label="Plan a trip to the Alps">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="city">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85" alt="Paris city skyline">
+          <div class="card-overlay"></div>
+          <div class="destination-number">04</div>
+          <div class="destination-info">
+            <span>FRANCE · CITY</span>
+            <h3>Paris</h3>
+            <p>For the love of little moments.</p>
+            <a href="#planner" class="card-arrow" data-place="Paris" aria-label="Plan a trip to Paris">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="island">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85" alt="Bali tropical landscape">
+          <div class="card-overlay"></div>
+          <div class="destination-number">05</div>
+          <div class="destination-info">
+            <span>INDONESIA · ISLAND</span>
+            <h3>Bali</h3>
+            <p>Find your own kind of paradise.</p>
+            <a href="#planner" class="card-arrow" data-place="Bali" aria-label="Plan a trip to Bali">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="coast">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Colorful Italian coastal village">
+          <div class="card-overlay"></div>
+          <div class="destination-number">06</div>
+          <div class="destination-info">
+            <span>ITALY · COAST</span>
+            <h3>Amalfi Coast</h3>
+            <p>La dolce vita, by the sea.</p>
+            <a href="#planner" class="card-arrow" data-place="Amalfi Coast" aria-label="Plan a trip to Amalfi Coast">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="city">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85" alt="Traditional Kyoto street">
+          <div class="card-overlay"></div>
+          <div class="destination-number">07</div>
+          <div class="destination-info">
+            <span>JAPAN · CITY</span>
+            <h3>Kyoto</h3>
+            <p>Where every detail tells a story.</p>
+            <a href="#planner" class="card-arrow" data-place="Kyoto" aria-label="Plan a trip to Kyoto">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="nature">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85" alt="Majestic mountain range">
+          <div class="card-overlay"></div>
+          <div class="destination-number">08</div>
+          <div class="destination-info">
+            <span>ITALY · NATURE</span>
+            <h3>Dolomites</h3>
+            <p>Wild beauty, endless horizons.</p>
+            <a href="#planner" class="card-arrow" data-place="Dolomites" aria-label="Plan a trip to Dolomites">↗</a>
+          </div>
+        </article>
+
+        <article class="destination-card reveal" data-category="city">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=85" alt="New York city at night">
+          <div class="card-overlay"></div>
+          <div class="destination-number">09</div>
+          <div class="destination-info">
+            <span>USA · CITY</span>
+            <h3>New York</h3>
+            <p>A thousand stories in one city.</p>
+            <a href="#planner" class="card-arrow" data-place="New York" aria-label="Plan a trip to New York">↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyDestinations">No destinations in this category yet.</div>
+    </section>
+
+    <!-- FEATURE -->
+    <section class="feature-break">
+      <div class="feature-bg" data-parallax="0.08"></div>
+      <div class="feature-content reveal">
+        <span class="eyebrow light">NOT ALL WHO WANDER ARE LOST</span>
+        <h2>Let the world<br><em>surprise you.</em></h2>
+        <a href="#experiences" class="button button-light">Explore experiences <span>↗</span></a>
+      </div>
+      <span class="feature-coordinate">36° 27' N — 25° 22' E</span>
+    </section>
+
+    <!-- STAYS -->
+    <section class="stays section-pad" id="stays">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow">03 / STAY SOMEWHERE SPECIAL</span>
+          <h2>Places to <em>belong.</em></h2>
+        </div>
+        <p>Thoughtfully selected stays where design, comfort and a sense of place come together.</p>
+      </div>
+
+      <div class="stay-toolbar reveal">
+        <div class="stay-filters" id="hotelFilters">
+          <button class="filter-btn active" data-filter="all">All stays</button>
+          <button class="filter-btn" data-filter="island">Island retreats</button>
+          <button class="filter-btn" data-filter="city">City icons</button>
+          <button class="filter-btn" data-filter="nature">Nature escapes</button>
+        </div>
+        <span class="saved-count"><span id="savedCount">0</span> SAVED PLACES</span>
+      </div>
+
+      <div class="hotel-grid" id="hotelGrid">
+        <article class="hotel-card reveal" data-category="island" data-hotel="Soneva Jani">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=85" alt="Luxury tropical resort">
+            <span class="hotel-tag">ISLAND RETREAT</span>
+            <button class="save-btn" aria-label="Save Soneva Jani" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>MALDIVES</span><h3>Soneva Jani</h3></div>
+            <span class="hotel-type">Overwater villas</span>
+          </div>
+        </article>
+
+        <article class="hotel-card reveal" data-category="city" data-hotel="The Ritz Paris">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85" alt="Elegant luxury hotel pool">
+            <span class="hotel-tag">CITY ICON</span>
+            <button class="save-btn" aria-label="Save The Ritz Paris" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>PARIS, FRANCE</span><h3>The Ritz Paris</h3></div>
+            <span class="hotel-type">Classic elegance</span>
+          </div>
+        </article>
+
+        <article class="hotel-card reveal" data-category="nature" data-hotel="Bürgenstock Resort">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85" alt="Mountain luxury resort">
+            <span class="hotel-tag">NATURE ESCAPE</span>
+            <button class="save-btn" aria-label="Save Bürgenstock Resort" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>SWITZERLAND</span><h3>Bürgenstock Resort</h3></div>
+            <span class="hotel-type">Mountain views</span>
+          </div>
+        </article>
+
+        <article class="hotel-card reveal" data-category="city" data-hotel="Marina Bay Sands">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85" alt="Singapore skyline">
+            <span class="hotel-tag">CITY ICON</span>
+            <button class="save-btn" aria-label="Save Marina Bay Sands" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>SINGAPORE</span><h3>Marina Bay Sands</h3></div>
+            <span class="hotel-type">Urban escape</span>
+          </div>
+        </article>
+
+        <article class="hotel-card reveal" data-category="island" data-hotel="Burj Al Arab">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=85" alt="Luxury hotel with pool and sea">
+            <span class="hotel-tag">ISLAND & SEA</span>
+            <button class="save-btn" aria-label="Save Burj Al Arab" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>DUBAI, UAE</span><h3>Burj Al Arab</h3></div>
+            <span class="hotel-type">Iconic luxury</span>
+          </div>
+        </article>
+
+        <article class="hotel-card reveal" data-category="nature" data-hotel="Aman Kyoto">
+          <div class="hotel-image">
+            <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=85" alt="Serene Japanese nature retreat">
+            <span class="hotel-tag">NATURE ESCAPE</span>
+            <button class="save-btn" aria-label="Save Aman Kyoto" aria-pressed="false">♡</button>
+          </div>
+          <div class="hotel-details">
+            <div><span>KYOTO, JAPAN</span><h3>Aman Kyoto</h3></div>
+            <span class="hotel-type">Quiet luxury</span>
+          </div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyHotels">No stays in this category yet.</div>
+      <p class="save-note">Your saved stays are stored on this device.</p>
+    </section>
+
+    <!-- EXPERIENCES -->
+    <section class="experiences section-pad" id="experiences">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow">04 / MAKE IT YOURS</span>
+          <h2>Feel more. <em>See more.</em></h2>
+        </div>
+        <p>Choose the kind of journey that speaks to you. The details are what make it unforgettable.</p>
+      </div>
+
+      <div class="experience-layout">
+        <div class="experience-feature reveal">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=85" alt="A traveler exploring a dramatic landscape">
+          <div class="experience-feature-text">
+            <span>THE NOMAD COLLECTION</span>
+            <h3>Go beyond<br>the expected.</h3>
+          </div>
+        </div>
+
+        <div class="experience-list">
+          <button class="experience-item reveal" data-experience="Slow escapes">
+            <span class="experience-index">01</span>
+            <span class="experience-copy"><strong>Slow escapes</strong><small>Take your time. Find your calm.</small></span>
+            <span class="experience-icon">↗</span>
+          </button>
+          <button class="experience-item reveal" data-experience="Wild adventures">
+            <span class="experience-index">02</span>
+            <span class="experience-copy"><strong>Wild adventures</strong><small>For the beautifully curious.</small></span>
+            <span class="experience-icon">↗</span>
+          </button>
+          <button class="experience-item reveal" data-experience="Coastal living">
+            <span class="experience-index">03</span>
+            <span class="experience-copy"><strong>Coastal living</strong><small>Salt in the air, nowhere to be.</small></span>
+            <span class="experience-icon">↗</span>
+          </button>
+          <button class="experience-item reveal" data-experience="Cultural journeys">
+            <span class="experience-index">04</span>
+            <span class="experience-copy"><strong>Cultural journeys</strong><small>Discover stories beyond the surface.</small></span>
+            <span class="experience-icon">↗</span>
+          </button>
+          <button class="experience-item reveal" data-experience="Design hideaways">
+            <span class="experience-index">05</span>
+            <span class="experience-copy"><strong>Design hideaways</strong><small>Stay somewhere inspiring.</small></span>
+            <span class="experience-icon">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="journal section-pad" id="journal">
+      <div class="section-heading reveal">
+        <div>
+          <span class="eyebrow">05 / NOTES FROM THE WORLD</span>
+          <h2>The travel <em>journal.</em></h2>
+        </div>
+        <p>Ideas, places and little discoveries to inspire the journey ahead.</p>
+      </div>
+
+      <div class="journal-grid">
+        <article class="journal-card reveal">
+          <a href="#planner" class="journal-image">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="Mountain lake landscape">
+            <span>01 / INSPIRATION</span>
+          </a>
+          <div class="journal-copy">
+            <span>5 MIN READ · THE ART OF GETTING LOST</span>
+            <h3>Why the best journeys leave room for the unexpected.</h3>
+            <a href="#planner">Explore the idea <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="journal-card reveal">
+          <a href="#stays" class="journal-image">
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="Cabin in a quiet forest">
+            <span>02 / PLACES</span>
+          </a>
+          <div class="journal-copy">
+            <span>4 MIN READ · A QUIETER KIND OF LUXURY</span>
+            <h3>Small hideaways that make you forget the clock.</h3>
+            <a href="#stays">Find your hideaway <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="journal-card reveal">
+          <a href="#destinations" class="journal-image">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Peaceful lake and mountain view">
+            <span>03 / PERSPECTIVES</span>
+          </a>
+          <div class="journal-copy">
+            <span>6 MIN READ · NEW PERSPECTIVES</span>
+            <h3>Somewhere new can make everything feel new.</h3>
+            <a href="#destinations">Find somewhere <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section class="planner-section" id="planner">
+      <div class="planner-image"></div>
+      <div class="planner-content reveal">
+        <span class="eyebrow light">06 / YOUR NEXT CHAPTER</span>
+        <h2>Every great story<br>starts <em>somewhere.</em></h2>
+        <p>Tell us what you're dreaming of. Your next journey begins with a few little details.</p>
+
+        <form id="tripForm" class="trip-form">
+          <label>
+            <span>WHERE TO?</span>
+            <input type="text" id="tripDestination" placeholder="Choose a destination" list="destinationOptions" required>
+            <datalist id="destinationOptions">
+              <option value="Maldives"></option>
+              <option value="Santorini"></option>
+              <option value="The Alps"></option>
+              <option value="Paris"></option>
+              <option value="Bali"></option>
+              <option value="Amalfi Coast"></option>
+              <option value="Kyoto"></option>
+              <option value="Dolomites"></option>
+              <option value="New York"></option>
+            </datalist>
+          </label>
+
+          <div class="form-row">
+            <label>
+              <span>TRAVEL STYLE</span>
+              <select id="tripStyle" required>
+                <option value="">Choose your style</option>
+                <option>Slow escapes</option>
+                <option>Wild adventures</option>
+                <option>Coastal living</option>
+                <option>Cultural journeys</option>
+                <option>Design hideaways</option>
+              </select>
+            </label>
+            <label>
+              <span>TRAVELERS</span>
+              <select id="tripTravelers">
+                <option>1 traveler</option>
+                <option selected>2 travelers</option>
+                <option>3 travelers</option>
+                <option>4 travelers</option>
+                <option>5+ travelers</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>WHEN WOULD YOU LIKE TO GO?</span>
+            <input type="month" id="tripDate">
+          </label>
+
+          <button class="button button-light submit-trip" type="submit">Create my journey <span>↗</span></button>
+          <p class="form-feedback" id="formFeedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <a href="#home" class="brand footer-brand">
+          <span class="brand-symbol">N.</span>
+          <span class="brand-name">NOMAD<small>TRAVEL & EXPERIENCE</small></span>
+        </a>
+        <p class="footer-tagline">Go somewhere.<br>Feel everything.</p>
+      </div>
+
+      <div class="footer-links">
+        <div><span>EXPLORE</span><a href="#destinations">Destinations</a><a href="#stays">Stays</a><a href="#experiences">Experiences</a></div>
+        <div><span>DISCOVER</span><a href="#journal">Journal</a><a href="#planner">Plan a trip</a><a href="#top">Back to top ↑</a></div>
+        <div><span>FOLLOW ALONG</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest ↗</a></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 NOMAD TRAVEL. ALL RIGHTS RESERVED.</span>
+      <span>MADE FOR THE LOVE OF GETTING LOST.</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
